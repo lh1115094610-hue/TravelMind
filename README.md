@@ -46,7 +46,6 @@ knowgo_travel_backend/
 │   ├── services/            # 业务服务层
 │   ├── tools/               # 本地工具（车次解析、行程补位、回复清理等）
 │   └── utils/               # 日志、安全工具
-├── scripts/                 # 第 1~12 章课程演示脚本，共 87 个
 ├── tests/                   # pytest 用例与离线夹具
 ├── pages/                   # 各章前端演示页（单文件 HTML）
 ├── image/                   # 运行期生成的地图封面图（静态托管）
@@ -154,15 +153,9 @@ uv run python -m app.scripts.sync_cities
 
 HTTP 状态码约定：`200` 成功、`401` 未登录、`404` 资源不存在、`422` 参数校验失败、`5xx` 服务异常。
 
-## 演示脚本
+## 课程章节对照
 
-`scripts/` 按课程章节组织，共 87 个，可直接单独运行：
-
-```powershell
-uv run python "scripts/第2章/1.2_db_connect_demo.py"
-uv run python "scripts/第3章/4.5_detect_intent_demo.py"
-```
-
+课程演示脚本仅本地保留，未纳入版本库。下表为各章对应的实现范围：
 | 章节 | 内容 |
 | --- | --- |
 | 第 1 章 | 工程骨架：响应格式、指标、日志、入口冒烟 |
