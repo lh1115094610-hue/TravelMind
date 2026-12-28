@@ -1,0 +1,39 @@
+"""
+消息模型
+"""
+import uuid
+from datetime import datetime
+from sqlalchemy import String, Text, DateTime, JSON, ForeignKey, func
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.dialects.postgresql import UUID
+from app.models.base import Base
+
+
+class Message(Base):
+    """消息表"""
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        primary_key=True,
+        default=uuid.uuid4
+    )
+
+    conversation_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("conversation.id", ondelete="CASCADE"),
+        index=True
+    )
+
+    role: Mapped[str] = mapped_column(String(20), index=True)
+
+    content: Mapped[str] = mapped_column(Text)
+
+    extra_info: Mapped[dict] = mapped_column(JSON, default=dict)
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime,
+        default=func.now(),
+        index=True
+    )
+
+    conversation: Mapped["Conversation"] = relationship(back_populates="messages")
