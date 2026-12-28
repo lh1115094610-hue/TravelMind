@@ -11,3 +11,4 @@ logs/
 .deepeval/
 tests/offline/offline_result.json
 web/
+scripts/
